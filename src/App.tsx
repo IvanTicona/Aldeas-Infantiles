@@ -1,344 +1,320 @@
-import React from "react";
+import React, { useState } from 'react';
+import { 
+  TrendingUp, 
+  ShoppingBag, 
+  Star, 
+  Store,
+  LayoutDashboard,
+  ShoppingCart,
+  Users,
+  MapPin,
+  UtensilsCrossed,
+  BarChart3,
+  Settings,
+  Search,
+  Bell,
+  MoreHorizontal,
+  CheckCircle,
+  Clock,
+  Truck,
+  Drumstick
+} from 'lucide-react';
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
-// Import de las imágenes desde src/assets
-import imagenNavbar from "./assets/imagen-navbar.png";
-import imagenHero from "./assets/imagen-hero.png";
-import imagenActivosIzquierda from "./assets/imagen-activos-izquierda.png";
-import imagenActivosCentro from "./assets/imagen-activos-centro.png";
-import imagenActivosDerecha from "./assets/imagen-activos-derecha.png";
-import imagenRecienteIzquierda from "./assets/imagen-reciente-izquierda.png";
-import imagenRecienteDerecha from "./assets/imagen-reciente-derecha.png";
-import imagenFooter from "./assets/imagen-footer.png";
+export default function Dashboard() {
+  const [timeframe, setTimeframe] = useState('Last 7 days');
 
-const AldeasSOSBolivia: React.FC = () => {
+  const salesData = [
+    { day: 'Mon', sales: 3500 },
+    { day: 'Tue', sales: 4200 },
+    { day: 'Wed', sales: 3900 },
+    { day: 'Thu', sales: 5400 },
+    { day: 'Fri', sales: 4800 },
+    { day: 'Sat', sales: 6200 },
+    { day: 'Sun', sales: 5800 }
+  ];
+
+  const topProducts = [
+    { name: 'Pollo a la Brasa', orders: 248, revenue: 2890, icon: '🍗', color: 'bg-red-500' },
+    { name: 'Ají de Gallina', orders: 186, revenue: 1650, icon: '🍛', color: 'bg-yellow-500' },
+    { name: 'Arroz Chaufa', orders: 142, revenue: 1240, icon: '🍚', color: 'bg-orange-400' }
+  ];
+
+  const recentOrders = [
+    { id: '#ORD-2024-001', customer: 'Maria Santos', amount: 28.50, status: 'Completed', statusColor: 'text-green-600', bgColor: 'bg-green-50', icon: CheckCircle },
+    { id: '#ORD-2024-002', customer: 'Carlos Mendez', amount: 45.20, status: 'Preparing', statusColor: 'text-yellow-600', bgColor: 'bg-yellow-50', icon: Clock },
+    { id: '#ORD-2024-003', customer: 'Ana Rodriguez', amount: 32.75, status: 'Delivery', statusColor: 'text-blue-600', bgColor: 'bg-blue-50', icon: Truck }
+  ];
+
+  const branchPerformance = [
+    { name: 'Miraflores', orders: 156, percentage: 85, color: 'bg-red-500' },
+    { name: 'San Isidro', orders: 142, percentage: 78, color: 'bg-yellow-500' },
+    { name: 'Barranco', orders: 98, percentage: 65, color: 'bg-green-500' }
+  ];
+
+  const menuItems = [
+    { name: 'Dashboard', icon: LayoutDashboard, active: true },
+    { name: 'Orders', icon: ShoppingCart, active: false },
+    { name: 'Customers', icon: Users, active: false },
+    { name: 'Branches', icon: MapPin, active: false },
+    { name: 'Menu', icon: UtensilsCrossed, active: false },
+    { name: 'Analytics', icon: BarChart3, active: false },
+    { name: 'Settings', icon: Settings, active: false }
+  ];
+
   return (
-    <div className="min-h-screen bg-white">
-      {/* Navbar */}
-      <nav className="bg-white shadow-sm px-6 py-4">
-        <div className="container mx-auto flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <img
-              src={imagenNavbar}
-              alt="Logo Aldeas Infantiles SOS Bolivia"
-              className="h-10 w-10 rounded-full"
-            />
-            <span className="text-lg font-semibold text-gray-800">
-              Aldeas Infantiles SOS Bolivia
-            </span>
+    <div className="flex h-screen bg-gray-50">
+      {/* Sidebar */}
+      <div className="w-64 bg-white border-r border-gray-200 flex flex-col">
+        {/* Logo Section */}
+        <div className="p-6 border-b border-gray-200">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-12 h-12 bg-gradient-to-br from-red-500 to-red-600 rounded-xl flex items-center justify-center">
+              <Drumstick className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <h2 className="font-bold text-gray-900">Pollos</h2>
+              <h2 className="font-bold text-gray-900">Copacabana</h2>
+            </div>
           </div>
-          <div className="hidden md:flex items-center space-x-8">
-            <a href="#" className="text-gray-600 hover:text-blue-600">
-              Inicio
-            </a>
-            <a href="#" className="text-gray-600 hover:text-blue-600">
-              Quiénes somos
-            </a>
-            <a href="#" className="text-gray-600 hover:text-blue-600">
-              Programas
-            </a>
-            <button className="bg-orange-500 text-white px-6 py-2 rounded-full hover:bg-orange-600 transition-colors">
-              Donaciones
-            </button>
-            <a href="#" className="text-gray-600 hover:text-blue-600">
-              Contacto
-            </a>
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full flex items-center justify-center text-white font-semibold">
+              CR
+            </div>
+            <div>
+              <p className="font-semibold text-sm text-gray-900">Carlos Rodriguez</p>
+              <p className="text-xs text-gray-500">Manager</p>
+            </div>
           </div>
         </div>
-      </nav>
 
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-blue-700 via-blue-800 to-blue-900 text-white overflow-hidden">
-        <div className="container mx-auto px-6 py-20 lg:py-24">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
-            <div className="lg:w-1/2 space-y-8">
-              <h1 className="text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
-                Construimos familias
-                <br />
-                <span className="text-blue-100">para niños necesitados</span>
-              </h1>
-              <p className="text-xl lg:text-2xl text-blue-50 leading-relaxed max-w-lg">
-                En Aldeas Infantiles SOS Bolivia brindamos un hogar, educación y
-                futuro a miles de niños y jóvenes en situación de
-                vulnerabilidad.
-              </p>
-              <button className="bg-orange-500 hover:bg-orange-600 text-white px-10 py-4 rounded-full transition-all duration-300 flex items-center space-x-3 text-lg font-semibold shadow-lg hover:shadow-xl transform hover:scale-105">
-                <span className="text-2xl">♥</span>
-                <span>Dona Ahora</span>
+        {/* Menu Items */}
+        <nav className="flex-1 p-4">
+          {menuItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.name}
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg mb-1 transition-colors ${
+                  item.active
+                    ? 'bg-red-600 text-white'
+                    : 'text-gray-600 hover:bg-gray-100'
+                }`}
+              >
+                <Icon className="w-5 h-5" />
+                <span className="font-medium">{item.name}</span>
+              </button>
+            );
+          })}
+        </nav>
+      </div>
+
+      {/* Main Content */}
+      <div className="flex-1 overflow-auto">
+        {/* Header */}
+        <div className="bg-white border-b border-gray-200 px-8 py-4">
+          <div className="flex items-center justify-between">
+            <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
+            <div className="flex items-center gap-4">
+              <div className="relative">
+                <Search className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  placeholder="Search..."
+                  className="pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 w-64"
+                />
+              </div>
+              <button className="relative p-2 hover:bg-gray-100 rounded-lg">
+                <Bell className="w-6 h-6 text-gray-600" />
+                <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
               </button>
             </div>
-            <div className="lg:w-1/2 flex justify-center lg:justify-end">
-              <div className="relative">
-                <img
-                  src={imagenHero}
-                  alt="Familia con niños en hogar SOS"
-                  className="w-full max-w-lg lg:max-w-xl rounded-2xl shadow-2xl transform hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-t from-black/20 to-transparent"></div>
-              </div>
-            </div>
           </div>
         </div>
-      </section>
 
-      {/* Proyectos Activos */}
-      <section className="py-20 bg-gray-50">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl lg:text-5xl font-bold text-blue-900 mb-6">
-              Nuestros Proyectos Activos
-            </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Conoce cómo estamos transformando vidas en Bolivia
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8 lg:gap-10">
-            {/* Aldea SOS La Paz */}
-            <div className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group">
-              <div className="overflow-hidden">
-                <img
-                  src={imagenActivosIzquierda}
-                  alt="Aldea SOS La Paz"
-                  className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <div className="p-8">
-                <h3 className="text-2xl font-bold text-blue-900 mb-4">
-                  Aldea SOS La Paz
-                </h3>
-                <p className="text-gray-600 mb-6 leading-relaxed">
-                  Hogar para 120 niños en situación de vulnerabilidad, brindando
-                  educación integral y amor familiar.
-                </p>
-                <div className="flex items-center text-orange-500">
-                  <span className="text-2xl mr-3">👥</span>
-                  <span className="font-bold text-lg">
-                    120 niños beneficiados
-                  </span>
+        {/* Content */}
+        <div className="p-8">
+          {/* Metrics Cards */}
+          <div className="grid grid-cols-4 gap-6 mb-8">
+            <div className="bg-white rounded-xl p-6 border border-gray-200">
+              <div className="flex items-start justify-between mb-4">
+                <div>
+                  <p className="text-gray-600 text-sm mb-1">Total Sales</p>
+                  <h3 className="text-3xl font-bold text-gray-900">Bs24,890</h3>
+                  <p className="text-green-600 text-sm font-medium mt-1 flex items-center gap-1">
+                    <TrendingUp className="w-4 h-4" />
+                    12.5%
+                  </p>
+                </div>
+                <div className="w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center">
+                  <span className="text-2xl">$</span>
                 </div>
               </div>
             </div>
 
-            {/* Programa Educativo */}
-            <div className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group">
-              <div className="overflow-hidden">
-                <img
-                  src={imagenActivosCentro}
-                  alt="Programa Educativo"
-                  className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <div className="p-8">
-                <h3 className="text-2xl font-bold text-blue-900 mb-4">
-                  Programa Educativo
-                </h3>
-                <p className="text-gray-600 mb-6 leading-relaxed">
-                  Becas de estudio y apoyo académico para jóvenes que buscan un
-                  futuro mejor.
-                </p>
-                <div className="flex items-center text-orange-500">
-                  <span className="text-2xl mr-3">🎓</span>
-                  <span className="font-bold text-lg">200+ becarios</span>
+            <div className="bg-white rounded-xl p-6 border border-gray-200">
+              <div className="flex items-start justify-between mb-4">
+                <div>
+                  <p className="text-gray-600 text-sm mb-1">Orders Today</p>
+                  <h3 className="text-3xl font-bold text-gray-900">486</h3>
+                  <p className="text-green-600 text-sm font-medium mt-1 flex items-center gap-1">
+                    <TrendingUp className="w-4 h-4" />
+                    8.2%
+                  </p>
+                </div>
+                <div className="w-12 h-12 bg-yellow-50 rounded-lg flex items-center justify-center">
+                  <ShoppingBag className="w-6 h-6 text-yellow-600" />
                 </div>
               </div>
             </div>
 
-            {/* Fortalecimiento Familiar */}
-            <div className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group">
-              <div className="overflow-hidden">
-                <img
-                  src={imagenActivosDerecha}
-                  alt="Fortalecimiento Familiar"
-                  className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
-                />
+            <div className="bg-white rounded-xl p-6 border border-gray-200">
+              <div className="flex items-start justify-between mb-4">
+                <div>
+                  <p className="text-gray-600 text-sm mb-1">Customer Rating</p>
+                  <h3 className="text-3xl font-bold text-gray-900">4.8</h3>
+                  <p className="text-green-600 text-sm font-medium mt-1 flex items-center gap-1">
+                    <TrendingUp className="w-4 h-4" />
+                    0.3
+                  </p>
+                </div>
+                <div className="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center">
+                  <Star className="w-6 h-6 text-blue-600 fill-blue-600" />
+                </div>
               </div>
-              <div className="p-8">
-                <h3 className="text-2xl font-bold text-blue-900 mb-4">
-                  Fortalecimiento Familiar
-                </h3>
-                <p className="text-gray-600 mb-6 leading-relaxed">
-                  Apoyo integral a familias en riesgo para prevenir el abandono
-                  infantil.
-                </p>
-                <div className="flex items-center text-orange-500">
-                  <span className="text-2xl mr-3">🏠</span>
-                  <span className="font-bold text-lg">500+ familias</span>
+            </div>
+
+            <div className="bg-white rounded-xl p-6 border border-gray-200">
+              <div className="flex items-start justify-between mb-4">
+                <div>
+                  <p className="text-gray-600 text-sm mb-1">Active Branches</p>
+                  <h3 className="text-3xl font-bold text-gray-900">12</h3>
+                  <p className="text-gray-600 text-sm mt-1">All operational</p>
+                </div>
+                <div className="w-12 h-12 bg-green-50 rounded-lg flex items-center justify-center">
+                  <Store className="w-6 h-6 text-green-600" />
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Noticias Recientes */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl lg:text-5xl font-bold text-blue-900 mb-6">
-              Noticias Recientes
-            </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Mantente informado sobre nuestras actividades
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-10">
-            {/* Noticia 1 */}
-            <div className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group">
-              <div className="overflow-hidden">
-                <img
-                  src={imagenRecienteIzquierda}
-                  alt="50 jóvenes SOS se gradúan con honores"
-                  className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <div className="p-8">
-                <div className="text-orange-500 text-sm font-bold mb-4 uppercase tracking-wide">
-                  15 DE MARZO, 2024
-                </div>
-                <h3 className="text-2xl font-bold text-blue-900 mb-4 leading-tight">
-                  50 jóvenes SOS se gradúan con honores
-                </h3>
-                <p className="text-gray-600 mb-6 leading-relaxed">
-                  Celebramos el logro académico de nuestros jóvenes que
-                  culminaron sus estudios universitarios y técnicos.
-                </p>
-                <a
-                  href="#"
-                  className="inline-flex items-center text-orange-500 hover:text-orange-600 font-bold transition-colors duration-200 group-hover:translate-x-1 transform transition-transform"
-                >
-                  <span>Leer más</span>
-                  <svg
-                    className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
+          {/* Sales Overview and Top Products */}
+          <div className="grid grid-cols-3 gap-6 mb-8">
+            <div className="col-span-2 bg-white rounded-xl p-6 border border-gray-200">
+              <div className="flex items-center justify-between mb-6">
+                <h3 className="text-xl font-bold text-gray-900">Sales Overview</h3>
+                <div className="flex items-center gap-4">
+                  <select
+                    value={timeframe}
+                    onChange={(e) => setTimeframe(e.target.value)}
+                    className="px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
                   >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 5l7 7-7 7"
-                    />
-                  </svg>
-                </a>
-              </div>
-            </div>
-
-            {/* Noticia 2 */}
-            <div className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group">
-              <div className="overflow-hidden">
-                <img
-                  src={imagenRecienteDerecha}
-                  alt="Nueva Aldea SOS en Cochabamba"
-                  className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <div className="p-8">
-                <div className="text-orange-500 text-sm font-bold mb-4 uppercase tracking-wide">
-                  8 DE MARZO, 2024
+                    <option>Last 7 days</option>
+                    <option>Last 30 days</option>
+                    <option>Last 3 months</option>
+                  </select>
+                  <button className="p-2 hover:bg-gray-100 rounded-lg">
+                    <MoreHorizontal className="w-5 h-5 text-gray-600" />
+                  </button>
                 </div>
-                <h3 className="text-2xl font-bold text-blue-900 mb-4 leading-tight">
-                  Nueva Aldea SOS en Cochabamba
-                </h3>
-                <p className="text-gray-600 mb-6 leading-relaxed">
-                  Inauguramos nuestra quinta aldea en Bolivia, ampliando nuestra
-                  capacidad de atención a más familias.
-                </p>
-                <a
-                  href="#"
-                  className="inline-flex items-center text-orange-500 hover:text-orange-600 font-bold transition-colors duration-200 group-hover:translate-x-1 transform transition-transform"
-                >
-                  <span>Leer más</span>
-                  <svg
-                    className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 5l7 7-7 7"
-                    />
-                  </svg>
-                </a>
+              </div>
+              <ResponsiveContainer width="100%" height={300}>
+                <AreaChart data={salesData}>
+                  <defs>
+                    <linearGradient id="salesGradient" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#ef4444" stopOpacity={0.3}/>
+                      <stop offset="95%" stopColor="#ef4444" stopOpacity={0.05}/>
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                  <XAxis dataKey="day" stroke="#9ca3af" />
+                  <YAxis stroke="#9ca3af" />
+                  <Tooltip />
+                  <Area 
+                    type="monotone" 
+                    dataKey="sales" 
+                    stroke="#ef4444" 
+                    strokeWidth={2}
+                    fill="url(#salesGradient)" 
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
+            </div>
+
+            <div className="bg-white rounded-xl p-6 border border-gray-200">
+              <h3 className="text-xl font-bold text-gray-900 mb-6">Top Products</h3>
+              <div className="space-y-4">
+                {topProducts.map((product) => (
+                  <div key={product.name} className="flex items-center justify-between">
+                    <div className="flex items-center gap-3 flex-1">
+                      <div className={`w-10 h-10 ${product.color} rounded-lg flex items-center justify-center text-xl`}>
+                        {product.icon}
+                      </div>
+                      <div className="flex-1">
+                        <p className="font-semibold text-gray-900 text-sm">{product.name}</p>
+                        <p className="text-xs text-gray-500">{product.orders} orders</p>
+                      </div>
+                    </div>
+                    <p className="font-bold text-red-600">bs{product.revenue.toLocaleString()}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Recent Orders and Branch Performance */}
+          <div className="grid grid-cols-2 gap-6">
+            <div className="bg-white rounded-xl p-6 border border-gray-200">
+              <h3 className="text-xl font-bold text-gray-900 mb-6">Recent Orders</h3>
+              <div className="space-y-4">
+                {recentOrders.map((order) => {
+                  const StatusIcon = order.icon;
+                  return (
+                    <div key={order.id} className="flex items-center justify-between">
+                      <div className="flex items-center gap-4">
+                        <div className={`w-12 h-12 ${order.bgColor} rounded-xl flex items-center justify-center`}>
+                          <StatusIcon className={`w-5 h-5 ${order.statusColor}`} />
+                        </div>
+                        <div>
+                          <p className="font-semibold text-gray-900">{order.id}</p>
+                          <p className="text-sm text-gray-500">{order.customer}</p>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <p className="font-bold text-gray-900">Bs{order.amount.toFixed(2)}</p>
+                        <p className={`text-sm font-medium ${order.statusColor}`}>{order.status}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl p-6 border border-gray-200">
+              <h3 className="text-xl font-bold text-gray-900 mb-6">Branch Performance</h3>
+              <div className="space-y-6">
+                {branchPerformance.map((branch) => (
+                  <div key={branch.name}>
+                    <div className="flex items-center justify-between mb-2">
+                      <div>
+                        <p className="font-semibold text-gray-900">{branch.name}</p>
+                        <p className="text-sm text-gray-500">{branch.orders} orders today</p>
+                      </div>
+                      <p className="font-bold text-gray-900">{branch.percentage}%</p>
+                    </div>
+                    <div className="w-full bg-gray-100 rounded-full h-2">
+                      <div
+                        className={`${branch.color} h-2 rounded-full transition-all`}
+                        style={{ width: `${branch.percentage}%` }}
+                      ></div>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </div>
-      </section>
-
-      {/* Nuestro Impacto */}
-      <section className="py-20 bg-blue-900 text-white relative overflow-hidden">
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl lg:text-5xl font-bold mb-6">
-              Nuestro Impacto
-            </h2>
-            <p className="text-xl text-blue-100 max-w-2xl mx-auto">
-              Números que reflejan vidas transformadas
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
-            <div className="text-center group">
-              <div className="text-5xl lg:text-6xl font-bold text-orange-400 mb-4 group-hover:scale-110 transition-transform duration-300">
-                1,200+
-              </div>
-              <div className="text-lg text-blue-100 font-medium">
-                Niños atendidos
-              </div>
-            </div>
-            <div className="text-center group">
-              <div className="text-5xl lg:text-6xl font-bold text-orange-400 mb-4 group-hover:scale-110 transition-transform duration-300">
-                45
-              </div>
-              <div className="text-lg text-blue-100 font-medium">
-                Años en Bolivia
-              </div>
-            </div>
-            <div className="text-center group">
-              <div className="text-5xl lg:text-6xl font-bold text-orange-400 mb-4 group-hover:scale-110 transition-transform duration-300">
-                8
-              </div>
-              <div className="text-lg text-blue-100 font-medium">
-                Aldeas SOS
-              </div>
-            </div>
-            <div className="text-center group">
-              <div className="text-5xl lg:text-6xl font-bold text-orange-400 mb-4 group-hover:scale-110 transition-transform duration-300">
-                95%
-              </div>
-              <div className="text-lg text-blue-100 font-medium">
-                Éxito educativo
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-blue-900 text-white py-16">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col items-center justify-center md:items-start space-y-6">
-            <div className="flex items-center space-x-4">
-              <img
-                src={imagenFooter}
-                alt="Logo Aldeas Infantiles SOS Bolivia"
-                className="h-16 w-16 rounded-full shadow-lg"
-              />
-              <div className="text-center">
-                <div className="text-2xl font-bold">Aldeas Infantiles SOS</div>
-                <div className="text-blue-200 text-lg font-medium">Bolivia</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </footer>
+      </div>
     </div>
   );
-};
-
-export default AldeasSOSBolivia;
+}
